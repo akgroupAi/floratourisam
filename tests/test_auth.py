@@ -32,6 +32,7 @@ async def test_register_user(client: AsyncClient):
             "password": "Test@123456",
             "confirm_password": "Test@123456",
             "full_name": "Test User",
+            "phone": "+919876543210",
         },
     )
     # May be 200 or 400 depending on db state

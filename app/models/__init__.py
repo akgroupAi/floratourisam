@@ -25,7 +25,7 @@ from app.models.rbac import Role, Permission
 from app.models.forex import Currency, ForexRequest
 from app.models.review import Review
 from app.models.hospitality import HospitalityService, HospitalityPage
-from app.models.system import Notification, EmailTemplate, EmailLog, Event, AdminConfig, Document, DocumentShare
+from app.models.system import Notification, EmailTemplate, EmailLog, WhatsAppLog, Event, AdminConfig, Document, DocumentShare
 from app.models.shared_document import SharedDocument, DocumentComment
 from app.models.treatment_proposal import TreatmentProposal
 from app.models.career import JobPosition, JobApplication
@@ -82,6 +82,7 @@ __all__ = [
     "Notification",
     "EmailTemplate",
     "EmailLog",
+    "WhatsAppLog",
     "Event",
     "AdminConfig",
     "Document",

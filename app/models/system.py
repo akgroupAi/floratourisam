@@ -109,6 +109,34 @@ class EmailLog(BaseModel):
     audit_metadata: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True)
 
 
+class WhatsAppLog(BaseModel):
+    """WhatsApp message sending log."""
+
+    __tablename__ = "whatsapp_logs"
+
+    user_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=True, index=True)
+
+    # Recipient (E.164 when valid)
+    to_phone: Mapped[str] = mapped_column(String(20), nullable=False)
+
+    # Content
+    template_name: Mapped[str] = mapped_column(String(100), nullable=False)
+    language: Mapped[Optional[str]] = mapped_column(String(10), nullable=True)
+    body_params: Mapped[Optional[list]] = mapped_column(JSONB, nullable=True)
+
+    # Status
+    status: Mapped[str] = mapped_column(String(20), default="pending")  # pending, sent, delivered, read, failed
+    sent_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    error_message: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+
+    # Provider
+    provider: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)  # meta_cloud
+    provider_message_id: Mapped[Optional[str]] = mapped_column(String(255), nullable=True, index=True)
+
+    # Metadata
+    audit_metadata: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True)
+
+
 class Event(BaseModel):
     """Scheduled event/appointment."""
 

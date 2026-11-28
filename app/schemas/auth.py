@@ -49,8 +49,23 @@ class RegisterRequest(BaseModel):
     password: str = Field(..., min_length=8, max_length=100)
     confirm_password: str = Field(..., min_length=8, max_length=100)
     full_name: str = Field(..., min_length=2, max_length=255)
-    phone: Optional[str] = Field(default=None, max_length=20)
+    # WhatsApp number — required. Normalised to E.164 (e.g. +919876543210);
+    # a bare 10-digit number gets WHATSAPP_DEFAULT_COUNTRY_CODE prepended.
+    phone: str = Field(..., min_length=7, max_length=20, description="WhatsApp number, e.g. +919876543210")
     role: UserRole = UserRole.PATIENT
+
+    @field_validator("phone")
+    @classmethod
+    def validate_phone(cls, v):
+        """Require a valid WhatsApp-capable number and store it as E.164."""
+        from app.utils.whatsapp_sender import normalize_phone
+
+        normalized = normalize_phone(v)
+        if not normalized:
+            raise ValueError(
+                "Enter a valid WhatsApp number with country code, e.g. +919876543210"
+            )
+        return normalized
 
     @field_validator("confirm_password")
     @classmethod

@@ -236,6 +236,19 @@ class AuthService:
             user_id=user.id
         )
 
+        # Welcome message on WhatsApp (best-effort — never blocks registration)
+        from app.utils.whatsapp_sender import send_whatsapp_template
+
+        await send_whatsapp_template(
+            db=self.db,
+            to_phone=user.phone,
+            template_name=settings.WHATSAPP_WELCOME_TEMPLATE,
+            body_params=[user.full_name],
+            category="registration",
+            user_id=user.id,
+        )
+        await self.db.commit()
+
         # Notify super admins when a doctor self-registers
         if request.role.value == UserRole.DOCTOR.value:
             await self._notify_super_admins_of_doctor_registration(user)

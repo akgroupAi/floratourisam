@@ -28,7 +28,8 @@ async def test_doctor_availability_breaks(client: AsyncClient, db_session):
         "password": user_data["password"],
         "confirm_password": user_data["password"],
         "full_name": user_data["full_name"],
-        "role": "doctor"
+        "role": "doctor",
+        "phone": user_data["phone"],
     })
     assert response.status_code == 200
     user_id = response.json()["id"]

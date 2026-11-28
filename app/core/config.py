@@ -124,6 +124,24 @@ class Settings(BaseSettings):
     EMAIL_FROM_ADDRESS: str = "noreply@medicaltourism.com"
     EMAIL_FROM_NAME: str = "Medical Tourism Platform"
 
+    # WhatsApp (Meta WhatsApp Cloud API). Business-initiated messages must use
+    # a template pre-approved in Meta Business Manager — free text is only
+    # allowed inside a 24h window after the user messages you first.
+    WHATSAPP_ENABLED: bool = False
+    WHATSAPP_ACCESS_TOKEN: Optional[str] = None  # permanent System User token
+    WHATSAPP_PHONE_NUMBER_ID: Optional[str] = None  # sender number's ID, not the number itself
+    # WhatsApp Business Account ID — only needed to create/list templates
+    # via scripts/whatsapp_templates.py, not for sending.
+    WHATSAPP_BUSINESS_ACCOUNT_ID: Optional[str] = None
+    WHATSAPP_API_VERSION: str = "v21.0"
+    WHATSAPP_API_BASE_URL: str = "https://graph.facebook.com"
+    WHATSAPP_TEMPLATE_LANGUAGE: str = "en"
+    # Template sent right after registration. Expected body: one variable {{1}} = full name.
+    WHATSAPP_WELCOME_TEMPLATE: str = "welcome_registration"
+    # Country code prepended to bare national numbers (e.g. 9876543210 -> +919876543210)
+    WHATSAPP_DEFAULT_COUNTRY_CODE: str = "91"
+    WHATSAPP_TIMEOUT_SECONDS: float = 10.0
+
     # Frontend URL (used to build verification / reset links in emails)
     FRONTEND_URL: str = "https://floramedcare.com"
 
